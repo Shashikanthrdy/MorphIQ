@@ -1,0 +1,76 @@
+export const CUSTOMER_ACTIVITY_SUMMARY = {
+  activeCustomers: 4820,
+  activeGrowth: 11.4,
+  newCustomers: 642,
+  newGrowth: 14.2,
+  returningCustomers: 4178,
+  returningRate: 86.7,
+  retentionRate: 94.2,
+};
+
+export const CUSTOMER_ENGAGEMENT_TREND = [
+  { day: 'Mon', active: 4120, newSignups: 78 },
+  { day: 'Tue', active: 4380, newSignups: 92 },
+  { day: 'Wed', active: 4290, newSignups: 84 },
+  { day: 'Thu', active: 4590, newSignups: 104 },
+  { day: 'Fri', active: 4740, newSignups: 118 },
+  { day: 'Sat', active: 4460, newSignups: 81 },
+  { day: 'Sun', active: 4820, newSignups: 85 },
+];
+
+export const CUSTOMERS_DIRECTORY = [
+  {
+    id: 'CUS-1042',
+    name: 'FinCore Enterprise',
+    segment: 'Enterprise',
+    mrr: 284500,
+    engagementScore: 96,
+    trend: '+8%',
+    status: 'Healthy',
+  },
+  {
+    id: 'CUS-1088',
+    name: 'CRED Commerce',
+    segment: 'Enterprise',
+    mrr: 315000,
+    engagementScore: 92,
+    trend: '+5%',
+    status: 'Healthy',
+  },
+  {
+    id: 'CUS-1104',
+    name: 'Vertex Logistics',
+    segment: 'Mid-Market',
+    mrr: 96400,
+    engagementScore: 54,
+    trend: '-14%',
+    status: 'At Risk',
+  },
+  {
+    id: 'CUS-1129',
+    name: 'NexaPay Retail',
+    segment: 'Mid-Market',
+    mrr: 74900,
+    engagementScore: 61,
+    trend: '-9%',
+    status: 'Watchlist',
+  },
+  {
+    id: 'CUS-1156',
+    name: 'Zerodha Broking',
+    segment: 'Enterprise',
+    mrr: 420000,
+    engagementScore: 98,
+    trend: '+12%',
+    status: 'Healthy',
+  },
+  {
+    id: 'CUS-1180',
+    name: 'Groww Investments',
+    segment: 'Mid-Market',
+    mrr: 112000,
+    engagementScore: 49,
+    trend: '-18%',
+    status: 'At Risk',
+  },
+];

@@ -1,0 +1,211 @@
+/**
+ * Centralized registry of all independently renderable dashboard widgets.
+ * Both the default Overview and uiTransformationEngine resolve widgets here.
+ */
+export const WIDGET_REGISTRY = {
+  'failed-transactions': {
+    id: 'failed-transactions',
+    title: 'Failed Transactions',
+    category: 'transactions',
+    priority: 1,
+    description: 'Overview and 4-stage root-cause diagnostics of failed payments',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12 xl:col-span-8',
+    supportedIntents: ['TRANSACTION_INVESTIGATION', 'MONITOR_ALERTS', 'OPTIMIZE_BOTTLENECKS', 'MOBILE_FOCUS'],
+  },
+  'live-monitor': {
+    id: 'live-monitor',
+    title: 'Live Failure & Gateway Telemetry',
+    category: 'monitoring',
+    priority: 1,
+    description: 'Simulated gateway latency stream, anomaly detection, and alert acknowledgement',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12',
+    supportedIntents: ['MONITOR_ALERTS'],
+  },
+  'bottleneck-optimizer': {
+    id: 'bottleneck-optimizer',
+    title: 'Operational Bottleneck Ranking',
+    category: 'optimization',
+    priority: 1,
+    description: 'Ranked friction points by revenue impact with simulated mitigation playbooks',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12',
+    supportedIntents: ['OPTIMIZE_BOTTLENECKS'],
+  },
+  'period-comparison': {
+    id: 'period-comparison',
+    title: 'Side-by-Side Period Comparison',
+    category: 'revenue',
+    priority: 1,
+    description: 'Side-by-side MoM revenue velocity, settlement rate, and channel delta',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12',
+    supportedIntents: ['REVENUE_COMPARISON'],
+  },
+  'unified-search': {
+    id: 'unified-search',
+    title: 'Unified Record Search',
+    category: 'search',
+    priority: 1,
+    description: 'Cross-entity search across transactions, customers, gateways, and alerts',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12',
+    supportedIntents: ['SEARCH_WORKSPACE'],
+  },
+  'report-generator': {
+    id: 'report-generator',
+    title: 'Report Export Studio',
+    category: 'reports',
+    priority: 1,
+    description: 'Generate and export live CSV performance, revenue, and retention reports',
+    defaultVisible: false,
+    defaultSpan: 'col-span-12',
+    supportedIntents: ['REPORT_GENERATION'],
+  },
+  'kpi-summary': {
+    id: 'kpi-summary',
+    title: 'KPI Summary',
+    category: 'overview',
+    priority: 1,
+    description: 'High-level revenue, transaction volume, success, and failure metrics',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12',
+    supportedIntents: [
+      'GENERAL_OVERVIEW',
+      'REVENUE_ANALYSIS',
+      'REVENUE_COMPARISON',
+      'CUSTOMER_ANALYSIS',
+      'REPORT_GENERATION',
+      'PERFORMANCE_ANALYSIS',
+      'MOBILE_FOCUS',
+    ],
+  },
+  'revenue-analytics': {
+    id: 'revenue-analytics',
+    title: 'Revenue Analytics',
+    category: 'revenue',
+    priority: 2,
+    description: 'Period-over-period revenue trajectory and comparison chart',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12 xl:col-span-8',
+    supportedIntents: [
+      'GENERAL_OVERVIEW',
+      'REVENUE_ANALYSIS',
+      'REVENUE_COMPARISON',
+      'REPORT_GENERATION',
+      'PERFORMANCE_ANALYSIS',
+    ],
+  },
+  'transaction-distribution': {
+    id: 'transaction-distribution',
+    title: 'Transaction Distribution',
+    category: 'transactions',
+    priority: 3,
+    description: 'Breakdown of successful, failed, and pending settlements',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12 xl:col-span-4',
+    supportedIntents: [
+      'TRANSACTION_INVESTIGATION',
+      'GENERAL_OVERVIEW',
+      'REVENUE_ANALYSIS',
+      'REVENUE_COMPARISON',
+      'PERFORMANCE_ANALYSIS',
+    ],
+  },
+  'recent-transactions': {
+    id: 'recent-transactions',
+    title: 'Recent Transactions',
+    category: 'transactions',
+    priority: 4,
+    description: 'Searchable, filterable, and sortable ledger of recent payments',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12',
+    supportedIntents: [
+      'TRANSACTION_INVESTIGATION',
+      'CUSTOMER_ANALYSIS',
+      'REPORT_GENERATION',
+      'GENERAL_OVERVIEW',
+      'SEARCH_WORKSPACE',
+    ],
+  },
+  'customer-activity': {
+    id: 'customer-activity',
+    title: 'Customer Activity',
+    category: 'customers',
+    priority: 5,
+    description: 'Active, new, and returning customer cohorts with weekly engagement trend',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12 md:col-span-6 xl:col-span-4',
+    supportedIntents: [
+      'CUSTOMER_ANALYSIS',
+      'TRANSACTION_INVESTIGATION',
+      'REPORT_GENERATION',
+      'PERFORMANCE_ANALYSIS',
+      'GENERAL_OVERVIEW',
+    ],
+  },
+  'performance-overview': {
+    id: 'performance-overview',
+    title: 'Performance Overview',
+    category: 'performance',
+    priority: 6,
+    description: 'Success rate, average transaction value, growth, and retention benchmarks',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12 md:col-span-6 xl:col-span-4',
+    supportedIntents: [
+      'PERFORMANCE_ANALYSIS',
+      'TRANSACTION_INVESTIGATION',
+      'MONITOR_ALERTS',
+      'OPTIMIZE_BOTTLENECKS',
+      'REVENUE_ANALYSIS',
+      'REVENUE_COMPARISON',
+      'CUSTOMER_ANALYSIS',
+      'REPORT_GENERATION',
+      'GENERAL_OVERVIEW',
+    ],
+  },
+  notifications: {
+    id: 'notifications',
+    title: 'Notifications',
+    category: 'alerts',
+    priority: 7,
+    description: 'Interactive feed of revenue, failure, customer, and report events',
+    defaultVisible: true,
+    defaultSpan: 'col-span-12 xl:col-span-4',
+    supportedIntents: ['GENERAL_OVERVIEW', 'MONITOR_ALERTS', 'SEARCH_WORKSPACE', 'MOBILE_FOCUS'],
+  },
+};
+
+/**
+ * Default grid layout configuration for the Overview workspace.
+ */
+export const DEFAULT_DASHBOARD_LAYOUT = [
+  {
+    rowId: 'row-kpis',
+    items: [{ widgetId: 'kpi-summary', spanClass: 'col-span-12' }],
+  },
+  {
+    rowId: 'row-primary-charts',
+    items: [
+      { widgetId: 'revenue-analytics', spanClass: 'col-span-12 xl:col-span-8' },
+      { widgetId: 'transaction-distribution', spanClass: 'col-span-12 xl:col-span-4' },
+    ],
+  },
+  {
+    rowId: 'row-transactions',
+    items: [{ widgetId: 'recent-transactions', spanClass: 'col-span-12' }],
+  },
+  {
+    rowId: 'row-secondary-insights',
+    items: [
+      { widgetId: 'customer-activity', spanClass: 'col-span-12 md:col-span-6 xl:col-span-4' },
+      { widgetId: 'performance-overview', spanClass: 'col-span-12 md:col-span-6 xl:col-span-4' },
+      { widgetId: 'notifications', spanClass: 'col-span-12 xl:col-span-4' },
+    ],
+  },
+];
+
+export function getWidgetById(widgetId) {
+  return WIDGET_REGISTRY[widgetId] || null;
+}

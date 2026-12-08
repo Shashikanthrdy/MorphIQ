@@ -1,0 +1,38 @@
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: 'notif-1',
+    title: 'Revenue increased compared to last month',
+    description: 'Total revenue reached ₹24,85,600 (+12.8% MoM), driven by Enterprise NEFT settlements.',
+    timestamp: '12 mins ago',
+    variant: 'success',
+    read: false,
+    targetNav: 'revenue',
+  },
+  {
+    id: 'notif-2',
+    title: 'Unusual transaction failure activity detected',
+    description: '537 failed transactions flagged across Credit Card & Debit Card gateways (issuer timeouts).',
+    timestamp: '38 mins ago',
+    variant: 'danger',
+    read: false,
+    targetNav: 'transactions',
+  },
+  {
+    id: 'notif-3',
+    title: 'New customers registered',
+    description: '642 new business accounts onboarded this period (+14.2% vs prior window).',
+    timestamp: '2 hours ago',
+    variant: 'brand',
+    read: false,
+    targetNav: 'customers',
+  },
+  {
+    id: 'notif-4',
+    title: 'Monthly report is ready',
+    description: 'December Executive & Financial Summary PDF/CSV package has been compiled.',
+    timestamp: 'Yesterday',
+    variant: 'neutral',
+    read: true,
+    targetNav: 'reports',
+  },
+];
